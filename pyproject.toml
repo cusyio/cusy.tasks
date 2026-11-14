@@ -2,8 +2,8 @@
 #
 # SPDX-License-Identifier: BSD-3-Clause
 [build-system]
-build-backend = "uv_build"
-requires = [ "uv-build>=0.10.2" ]
+build-backend = "python_sbom.backend"
+requires = [ "python-sbom", "uv-build" ]
 
 [project]
 name = "cusy-tasks"
@@ -39,6 +39,7 @@ scripts."cusy.tasks" = "cusy.tasks:app"
 [dependency-groups]
 dev = [
   "pre-commit",
+  "python-sbom[validate]",
   "reuse",
   "tox-uv>=1.16",
   "watchgha",
@@ -194,3 +195,7 @@ env_run_base.commands = [
   [ "python", "--version", "--version" ],
   [ "coverage", "run", "-m", "pytest", "{posargs}" ],
 ]
+
+[tool.python-sbom]
+build-backend = "uv_build"
+supplier = { name = "Veit Schiele", url = [ "https://github.com/veit" ] }
