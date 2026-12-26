@@ -52,6 +52,7 @@ docs = [
   "matplotlib",
   "sphinx-copybutton",
   "sphinx-inline-tabs",
+  "sphinx-llm",
   "sphinxcontrib-napoleon",
   "sphinxext-opengraph",
 ]

@@ -14,6 +14,8 @@ https://www.sphinx-doc.org/en/master/usage/configuration.html#project-informatio
 import os
 import re
 
+from importlib import metadata
+
 
 # Set canonical URL from the Read the Docs Domain
 html_baseurl = os.environ.get("READTHEDOCS_CANONICAL_URL", "")
@@ -37,6 +39,7 @@ extensions = [
     "sphinx.ext.autodoc",
     "sphinx.ext.napoleon",
     "sphinx_copybutton",
+    "sphinx_llm.txt",
     "sphinx.ext.doctest",
     "sphinx.ext.intersphinx",
     "sphinx.ext.napoleon",
@@ -59,3 +62,12 @@ exclude_patterns = ["_build", "Thumbs.db", ".DS_Store"]
 
 html_theme = "furo"
 html_static_path = ["_static"]
+
+# -- Options for llms output -------------------------------------------------
+
+llms_txt_description = metadata.metadata("cusy.tasks")["Summary"]
+llms_txt_full_build = True
+# Write one Markdown copy per page (page.md) instead of two.
+llms_txt_suffix_mode = "replace"
+# Links are relative without a canonical URL, so local builds work too.
+markdown_http_base = html_baseurl
