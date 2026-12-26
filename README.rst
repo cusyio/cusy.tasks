@@ -21,6 +21,9 @@ Status
 .. image:: https://github.com/cusyio/cusy.tasks/workflows/CI/badge.svg
    :target: https://github.com/cusyio/cusy.tasks/actions?workflow=CI
    :alt: CI Status
+.. image:: https://img.shields.io/endpoint?url=https://codspeed.io/badge.json
+   :target: https://app.codspeed.io/cusyio/cusy.tasks?utm_source=badge
+   :alt: CodSpeed
 
 Features
 ========
@@ -186,6 +189,23 @@ create a `Fork <https://github.com/cusyio/cusy.tasks/fork>`_ of my
 your changes there. You are also welcome to make a *pull request*. If the
 changes contained therein are small and atomic, I’ll be happy to look at your
 suggestions.
+
+Benchmarks
+==========
+
+The benchmarks in the ``benchmarks`` directory measure the Python API and the
+command line interface with `pytest-codspeed
+<https://codspeed.io/docs/reference/pytest-codspeed>`_. You can run them
+locally with:
+
+.. code-block:: console
+
+   $ uvx --with tox-uv tox run -e benchmarks
+
+The `CodSpeed workflow
+<https://github.com/cusyio/cusy.tasks/blob/main/.github/workflows/codspeed.yml>`_
+runs the same command on every pull request and on ``main``, and reports
+performance changes on `CodSpeed <https://app.codspeed.io/cusyio/cusy.tasks>`_.
 
 License
 =======
