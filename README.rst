@@ -21,6 +21,9 @@ Status
 .. image:: https://github.com/cusyio/cusy.tasks/workflows/CI/badge.svg
    :target: https://github.com/cusyio/cusy.tasks/actions?workflow=CI
    :alt: CI Status
+.. image:: https://img.shields.io/endpoint?url=https://codspeed.io/badge.json
+   :target: https://app.codspeed.io/cusyio/cusy.tasks?utm_source=badge
+   :alt: CodSpeed
 
 Features
 ========
@@ -169,6 +172,24 @@ path by setting the environment variable ``ITEMS_DB_DIR``:
 
    # Windows
    C:> set ITEMS_DB_DIR=C:\path\to\database
+
+Benchmarks
+==========
+
+The benchmarks in the ``benchmarks`` directory measure the Python API and the
+command line interface with `pytest-codspeed
+<https://codspeed.io/docs/reference/pytest-codspeed>`_. You can run them
+locally with:
+
+.. code-block:: console
+
+   $ uvx --with tox-uv tox run -e benchmarks
+
+The `CodSpeed workflow
+<https://github.com/cusyio/cusy.tasks/blob/main/.github/workflows/codspeed.yml>`_
+runs the same command on every change on ``src/**.py``, ``benchmarks/**`` and
+``.github/workflows/codspee, ``, and reports
+performance changes on `CodSpeed <https://app.codspeed.io/cusyio/cusy.tasks>`_.
 
 Project links
 =============

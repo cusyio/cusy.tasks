@@ -43,6 +43,7 @@ dev = [
   "reuse",
   "tox-uv>=1.16",
   "watchgha",
+  { include-group = "benchmarks" },
   { include-group = "docs" },
   { include-group = "tests" },
 ]
@@ -55,6 +56,10 @@ docs = [
   "sphinx-llm",
   "sphinxcontrib-napoleon",
   "sphinxext-opengraph",
+]
+benchmarks = [
+  "pytest>=9",
+  "pytest-codspeed>=5.1",
 ]
 tests = [
   "coverage[toml]",
@@ -163,6 +168,14 @@ env_list = [
 ]
 package_env = "True"
 skip_missing_interpreters = true
+env.benchmarks.description = "Run the CodSpeed benchmarks."
+env.benchmarks.base_python_file = ".python-version"
+env.benchmarks.dependency_groups = [ "benchmarks" ]
+# The CodSpeed runner configures pytest-codspeed through these variables.
+env.benchmarks.pass_env = [ "CODSPEED_*" ]
+env.benchmarks.commands = [
+  [ "pytest", "benchmarks", "--codspeed", { replace = "posargs", extend = true } ],
+]
 env.coverage-report.description = "Report coverage over all test runs."
 env.coverage-report.skip_install = true
 env.coverage-report.deps = [ "coverage[toml]" ]
